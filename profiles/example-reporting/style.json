@@ -1,0 +1,34 @@
+{
+  "_about": "Writing rules of the fictional Example Co. profile that a regex can check. Loaded by style_check.py --profile example-reporting.",
+  "disable": [],
+  "extra": [
+    [
+      "numbers",
+      "warn",
+      "(?<![A-Za-z_])[0-9]+",
+      "رقم لاتین",
+      "در این پروفایل همه‌جا رقم فارسی"
+    ],
+    [
+      "numbers",
+      "warn",
+      "%",
+      "علامت درصد لاتین «%»",
+      "«٪»"
+    ],
+    [
+      "dates",
+      "warn",
+      "(?<![؀-ۿ])(?:ژانویه|فوریه|آوریل|ژوئن|ژوئیه|اوت|سپتامبر|اکتبر|نوامبر|دسامبر)(?![؀-ۿ])|\\b(?:January|February|March|April|June|July|August|September|October|November|December)\\b",
+      "ماه میلادی",
+      "فقط تاریخ شمسی با نام ماه"
+    ],
+    [
+      "numbers",
+      "info",
+      "(?<![؀-ۿ])ریال(?![؀-ۿ])",
+      "«ریال» در خروجی",
+      "مبالغ به تومان"
+    ]
+  ]
+}

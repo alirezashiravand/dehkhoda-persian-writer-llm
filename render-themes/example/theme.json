@@ -1,0 +1,7 @@
+{
+ "name": "example",
+ "vars": {
+  "--accent": "#7a3ff2",
+  "--dark": "#1f1535"
+ }
+}

@@ -1,0 +1,158 @@
+# Dehkhoda
+
+**Persian (Farsi) writing for AI.** A skill for Claude and other models that writes Persian like a professional, keeps specialist terminology consistent, and builds reports that reach a conclusion.
+
+[راهنمای کوتاه فارسی](README.fa.md) · [Benchmarks](benchmark/RESULTS.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · MIT
+
+## Features
+
+- **Writing rules**: simple active verbs, punctuation and half-spaces (ZWNJ), vocabulary and register (`core/`)
+- **Conclusion and argument**: every interpretive text carries an answer, its evidence, a summary and a next step (`core/reasoning.md`)
+- **12 domains**: programming, data analysis, data engineering, SEO, marketing, DevOps, business metrics, e-commerce, reports and dashboards, social media, academic writing, blockchain
+- **934 terms**, each with a policy: Persian only, keep Latin, or both on first use
+- **Organisation profiles**: your company's term standard overrides the general rules; a real 329-term profile ships with the skill
+- **Deck generator**: HTML slides from 40 components, with presentation mode and PDF printing (`/deck_generator`)
+- **Report generator, HTML and Word**: one JSON spec builds a printable HTML page or a right-to-left `.docx` (`/html_report_generator`, `/doc_writer`)
+- **Report structure that is checked, not hoped for**: cover page, introduction with data sources, table of contents, concrete headings, numbered captions that the text refers to, explained bullet lists, closing summary (`core/report-structure.md`)
+- **Articles and documents**: `/article_generator` and `/doc_writer`
+- **Safe auto-fix**: half-spaces, Arabic letters, punctuation, Persian digits; code and links are never touched
+- **Checkers**: style and verbs, term consistency, spell-check with a 194,000-word list
+- **Persian files**: right-to-left fixes for Word and PowerPoint, checks for PDF and HTML, Vazirmatn and Lalezar fonts
+- **Themes**: your organisation's colours and font for decks and reports
+- **No dependencies**: Python 3.8+, standard library only; 83 tests
+
+## Install
+
+```bash
+# Claude Code plugin
+/plugin marketplace add alirezashiravand/dehkhoda-persian-writer-llm
+/plugin install persian-writer-dehkhoda@persian-writer-dehkhoda
+
+# or as a skill folder
+git clone https://github.com/alirezashiravand/dehkhoda-persian-writer-llm ~/.claude/skills/persian-writer-dehkhoda
+```
+
+- **Claude apps**: download `persian-writer-dehkhoda.skill` from the latest release and upload it under Settings → Skills.
+- **Other models**: paste [`universal/dehkhoda-core.md`](universal/dehkhoda-core.md) into the system prompt.
+
+## Usage
+
+Once installed, the skill activates whenever you ask for Persian text. For specialist work, use a command:
+
+| Command | Output |
+|---|---|
+| `/deck_generator مرور عملکرد پاییز` | HTML deck that follows goal → result → learning → decision → plan → ask |
+| `/html_report_generator چرا فروش آبان افت کرد؟` | HTML report with cover, contents, summary, argued sections, closing summary and next steps |
+| `/article_generator کش مرورگر چیست` | Article with sentence headings and consistent terms |
+| `/doc_writer گزارش افت فروش آبان در قالب Word` | Word report (`.docx`), decision doc, proposal, how-to or meeting notes |
+
+In Claude Code the commands carry the plugin prefix: `/persian-writer-dehkhoda:deck_generator`.
+
+## Before and after
+
+### 1. Auto-fix (real output of `tools/fix.py`)
+
+<!-- dehkhoda-ignore-start -->
+```text
+before:  اين گزارش توسط تيم ما تهيه شده است , و نتايج آن در 3 بخش ارائه ميشود. آيا كتاب ها رسيدند?
+after:   این گزارش توسط تیم ما تهیه شده است، و نتایج آن در ۳ بخش ارائه می‌شود. آیا کتاب‌ها رسیدند؟
+```
+<!-- dehkhoda-ignore-end -->
+
+What needs judgement is left alone and reported by `style_check.py`: «توسط» (a translated passive) → make the sentence active.
+
+### 2. Text with no conclusion, and text with one (teaching example from `core/reasoning.md`)
+
+<!-- dehkhoda-ignore-start -->
+> **Before:** در این گزارش عملکرد فروش آبان بررسی شده است. فروش کل ۴۲۰ میلیارد تومان بود. نرخ تبدیل ۲٫۱٪ و میانگین ارزش سفارش ۸۵۰ هزار تومان بوده است. در مجموع عوامل مختلفی بر عملکرد فروش تأثیرگذار بوده‌اند و پیشنهاد می‌شود بررسی‌های بیشتری انجام شود.
+<!-- dehkhoda-ignore-end -->
+
+> **After:** **فروش آبان ۸٪ کمتر از هدف شد، و علتش تبدیل است، نه ترافیک.** ترافیک ۵٪ بیشتر از مهر بود، ولی نرخ تبدیل از ۲٫۶٪ به ۲٫۱٪ رسید؛ پس مشتری آمده و نخریده است. میانگین ارزش سفارش ثابت ماند، بنابراین تخفیف‌ها هم عامل افت نیستند. **پیشنهاد:** تیم محصول تا آخر همین هفته صفحهٔ پرداخت موبایل را با نسخهٔ قبلی مقایسه کند.
+
+The first lists numbers. The second states the finding in its title, compares each number with something, rules out two rival explanations with «پس» and «بنابراین», and ends with who does what by when.
+
+### 3. One request, two writers (real model output, unedited)
+
+Two separate writers on the same model got the same [request](examples/before-after/prompt.txt): a 200-word report from six advertising and sales figures. One had no skill; the other had Dehkhoda. Both full texts are in [`examples/before-after/`](examples/before-after/).
+
+| | Without Dehkhoda | With Dehkhoda |
+|---|---|---|
+| Title | A topic: "Advertising performance report; Mehr vs Aban" | The question: "Did Aban's extra budget bring more orders?" |
+| First sentence | A summary with three figures | "No.", then the reason and the recommendation |
+| Rival explanation | Says other channels dropped too | Computes it: without Instagram the conversion rate is 2.25%, about 14,500 fewer orders |
+| What is unknown | Not stated | Stated separately |
+| Next step | Three suggestions, no owner or date | One action with "[owner]" and "[date]" placeholders instead of invented names |
+
+This is one run, not a benchmark. The writer without the skill also wrote a sound text and got the arithmetic right; the difference is that the second text opens with the answer, tests an explanation with a number and says what is still unknown.
+
+## Decks and reports
+
+```bash
+python3 tools/make_deck.py examples/deck.json -o deck.html          # sample deck, 8 slides
+python3 tools/make_deck.py examples/components.json -o gallery.html # gallery of all 40 components
+python3 tools/make_report.py examples/report.json -o report.html    # sample report, HTML
+python3 tools/make_docx.py examples/report.json -o report.docx      # the same report as a Word file
+```
+
+- **Input** is a JSON file; **output** is one self-contained HTML file with the font embedded, or a right-to-left Word file.
+- **Components**: metric cards and lists, trend (vs target or previous period), bar, grouped bar, before/after, slope, waterfall, heatmap, ranking, share, progress, ring, funnel, comparison and options tables, process steps, flowchart, checklist, timeline, Gantt, learnings, decisions, asks, trace chain, roadmap, quote, image frame, empty state. Full list: [`modes/deck.md`](modes/deck.md).
+- **Status is always a word** («در مسیر», «نزدیک هدف», «دور از هدف», «سنجیده نشده») and below-target values are hatched, so meaning never depends on colour alone.
+- **The tools check the argument**: a title that is only a label, a chart with no message, a report with no conclusion or next step gets a warning, and `--strict` refuses to build it.
+- **Every interpretive report has seven fixed parts**, in HTML and in Word alike:
+
+  | Part | What the tools do |
+  |---|---|
+  | Cover page: title, subtitle, team, author, date | warn about each missing field |
+  | Introduction: what the report says, data sources, what is explained | warn about each missing piece |
+  | Table of contents | built from the section titles (a real field in Word) |
+  | Concrete headings | reject abstract labels such as «نتایج» or «تحلیل فروش» |
+  | Caption and reference number under every image, chart and table | number them («شکل ۱», «جدول ۱»), resolve `{ref:id}` in the text, warn about a figure nobody cites |
+  | Bullet lists introduced or summed up | warn about a bare list |
+  | Closing summary of a few paragraphs | warn when it is missing or a single line |
+
+- **Design system**: tokens, all 40 components and a "which question, which component" table in [`design/DESIGN_SYSTEM.md`](design/DESIGN_SYSTEM.md). Comparison is built in: against a target, the previous period, or a parameter such as channel or device.
+- **Organisation themes**: [`render-themes/`](render-themes/README.md).
+
+## Tools
+
+| Tool | Job |
+|---|---|
+| `tools/fix.py` | Safe auto-fix; `--diff` to preview, `--write` to apply |
+| `tools/style_check.py` | Light-verb chains, clichés, missing ezafe, punctuation, mixed script |
+| `tools/term_check.py` | One concept written several ways; with `--profile`, an organisation's forbidden forms |
+| `tools/spell_check.py` | Typos with suggestions |
+| `tools/lookup.py` | Preferred form, policy and other forms of a term |
+| `tools/make_deck.py`, `tools/make_report.py`, `tools/make_docx.py` | Build decks, HTML reports and Word reports from JSON |
+| `tools/check_file.py` | RTL checks for docx, pptx, html, pdf; fixes docx and pptx |
+| `tools/build_profile.py` | Build an organisation profile from a Markdown file |
+
+Skip a region in every tool with `<!-- dehkhoda-ignore-start -->` … `<!-- dehkhoda-ignore-end -->`.
+
+## Organisation profiles
+
+Write your team's glossary in `profiles/<name>/DICTIONARY.md` and run `python3 tools/build_profile.py <name>`. A profile that must stay private lives in the git-ignored `private/profiles/`. Two profiles ship with the skill: [`iranian-ecommerce-reporting`](profiles/iranian-ecommerce-reporting/) (a real analytics team's standard, brand names removed) and [`example-reporting`](profiles/example-reporting/) (a small sample).
+
+## Benchmarks
+
+Against [persian-writing](https://github.com/ali2000hos/persian-writing), on held-out sentences:
+
+| Measure | Dehkhoda | persian-writing |
+|---|---|---|
+| Errors found | **52/56** | 22/56 |
+| Auto-fixes exactly right | **23/23** | 19/23 |
+| False alarms or wrong fixes | 0 | 0 |
+| Blind test of model output (12 judgements) | 2 wins | **9 wins** |
+
+In the blind test our language scores were ahead or level, but persian-writing won on content accuracy. The "content accuracy" and "conclusion and argument" rules were added after that and have not been re-measured. Method, every output and a feature comparison: [`benchmark/RESULTS.md`](benchmark/RESULTS.md).
+
+## Language
+
+Documentation, workflows and code are in English. Persian is kept where it is the subject: the rule files in `core/` and `domains/` (they teach Persian by example), glossaries, examples, and the messages the tools print about Persian text.
+
+## Contributing
+
+The most useful contribution is one term, with evidence of how practitioners write it. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT ([LICENSE](LICENSE)). The word lists in `data/` come from [hazm](https://github.com/roshan-research/hazm) (MIT); the fonts in `assets/fonts/` are under SIL OFL 1.1.

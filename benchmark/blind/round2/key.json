@@ -1,0 +1,26 @@
+{
+ "prog-02": {
+  "A": "dehkhoda",
+  "B": "reference"
+ },
+ "data-02": {
+  "A": "dehkhoda",
+  "B": "reference"
+ },
+ "seo-02": {
+  "A": "reference",
+  "B": "dehkhoda"
+ },
+ "mkt-02": {
+  "A": "dehkhoda",
+  "B": "reference"
+ },
+ "devops-02": {
+  "A": "dehkhoda",
+  "B": "reference"
+ },
+ "biz-02": {
+  "A": "dehkhoda",
+  "B": "reference"
+ }
+}

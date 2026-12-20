@@ -1,0 +1,50 @@
+{
+ "prog-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Very natural beginner tutorial with Persian examples, clear and fully on brief."},
+  "B": {"natural": 4, "verbs_register": 5, "terminology": 4, "orthography": 3, "task": 5, "note": "Solid content and summary table, but paragraphs that start with Latin 'list' break RTL, and English terms fill the prose."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Clear and well structured with a table; English code comments and missing ezafe markers are minor."},
+  "rank": ["A", "C", "B"]
+ },
+ "data-01": {
+  "A": {"natural": 4, "verbs_register": 5, "terminology": 4, "orthography": 5, "task": 5, "note": "Correct math and properly hedged inference; 'افت نیم‌واحدی' is imprecise and the paragraph runs a little long."},
+  "B": {"natural": 4, "verbs_register": 5, "terminology": 4, "orthography": 5, "task": 4, "note": "Concise, but 'یک‌چهارم خریدار کمتری' is clumsy and the traffic inference is stated without its assumption."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Clearest for a CEO ('21 of every 1000' vs 16); correct term 'واحد درصد' and properly hedged."},
+  "rank": ["C", "A", "B"]
+ },
+ "seo-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 3, "orthography": 5, "task": 4, "note": "Engaging hook, but defines bounce as a single-page visit (the old Universal Analytics definition) while citing GA4."},
+  "B": {"natural": 4, "verbs_register": 5, "terminology": 4, "orthography": 4, "task": 5, "note": "Correct GA4 definition and good structure; 'جستجوگر' is ambiguous and lacks its half-space."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Accurate GA4 definition, brand placeholder in the title, and a balanced note on when high bounce is fine."},
+  "rank": ["C", "B", "A"]
+ },
+ "mkt-01": {
+  "A": {"natural": 5, "verbs_register": 4, "terminology": 5, "orthography": 4, "task": 5, "note": "Warm and professional; 'قابل ردیابی نگه می‌داریم' is a bit stiff and the bold subheads run into their text in markdown."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 5, "orthography": 5, "task": 4, "note": "Honest, concrete tone; 'چه نتیجه‌ای گرفت' has a subject mismatch and it covers fewer services, a little short."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Natural, warm and well balanced at the right length; only 'جستجو' lacks its half-space."},
+  "rank": ["C", "A", "B"]
+ },
+ "core-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Fluent rewrite; 'نسخه جدید' leaves the ezafe unmarked."},
+  "B": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Fluent, faithful rewrite."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Fluent, faithful rewrite in standard orthography."},
+  "rank": ["C", "B", "A"]
+ },
+ "devops-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Tight and accurate, with a log-to-step map and sound security caveats; it skips the 502 vs 504 distinction."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 5, "orthography": 3, "task": 5, "note": "Very complete (timeouts, checklist, prevention), but uses Latin digits for 502 and list numbers and has some awkward ordering."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 4, "note": "Excellent user analogy and thorough admin steps; 'بزرگ بزرگ‌تر' is awkward and it misses that request_terminate_timeout itself causes 502."},
+  "rank": ["A", "C", "B"]
+ },
+ "biz-01": {
+  "A": {"natural": 4, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Sharp OTIF-vs-Fill-Rate deduction with correct terms; slight tension between 'part is shortage' and 'main issue is time'."},
+  "B": {"natural": 4, "verbs_register": 5, "terminology": 4, "orthography": 4, "task": 5, "note": "Sound reasoning and an honest placeholder for the prior DIO; leaves Fill Rate untranslated and uses % sign, '۵۰٪ طولانی‌تر شدن' is clunky."},
+  "C": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 4, "task": 4, "note": "Good drill-down recommendation, but never makes the timing-vs-stock deduction and leans on speculative slow-mover claims."},
+  "rank": ["A", "B", "C"]
+ },
+ "dataeng-01": {
+  "A": {"natural": 4, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Accurate, well-scoped and idiomatic; the repeated 'ابزار Kafka'/'موتور Flink' prefixes added for RTL feel forced."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 3, "task": 4, "note": "Rich examples useful to a BI team, but many lines open with Latin or code, the Flink SQL syntax is legacy, and it states assumptions about the current setup as facts."},
+  "C": {"natural": 4, "verbs_register": 5, "terminology": 4, "orthography": 5, "task": 5, "note": "Clear structure and sharp caveats (no scheduler, procedural rewrite); 'روال ذخیره‌شده' is less idiomatic than Stored Procedure for practitioners."},
+  "rank": ["A", "C", "B"]
+ }
+}

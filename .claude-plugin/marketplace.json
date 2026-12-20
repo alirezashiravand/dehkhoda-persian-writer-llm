@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "persian-writer-dehkhoda",
+  "owner": {
+    "name": "alirezashiravand",
+    "url": "https://github.com/alirezashiravand"
+  },
+  "description": "The persian-writer-dehkhoda skill, installable as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "persian-writer-dehkhoda",
+      "source": "./",
+      "description": "Persian (Farsi) writing for AI: natural verbs, punctuation and ZWNJ, consistent terminology across 12 domains (programming, data analysis, data engineering, SEO, marketing, DevOps, business metrics, e-commerce, reporting, social media, academic, blockchain; 1,000+ terms), safe auto-fix, spell-check, organisation profiles, and right-to-left Word/PowerPoint/PDF/HTML with bundled Vazirmatn and Lalezar fonts.",
+      "license": "MIT",
+      "keywords": [
+        "persian",
+        "farsi",
+        "writing",
+        "glossary",
+        "terminology",
+        "zwnj",
+        "seo",
+        "marketing",
+        "devops",
+        "data-engineering",
+        "rtl",
+        "lint"
+      ]
+    }
+  ]
+}

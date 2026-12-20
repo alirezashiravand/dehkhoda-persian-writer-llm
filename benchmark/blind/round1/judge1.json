@@ -1,0 +1,50 @@
+{
+ "prog-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 4, "note": "Very natural and beginner-friendly with Persian examples in code; goes a bit beyond the requested two examples."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 3, "task": 5, "note": "Accurate, with a useful table, but bare Latin list/tuple in the prose (paragraphs start with Latin words) hurts RTL layout and flow."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Clear, with Persian terms and English glosses and a good table; English strings and comments in code are slightly less friendly for Persian beginners."},
+  "rank": ["A", "C", "B"]
+ },
+ "data-01": {
+  "A": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 5, "task": 4, "note": "Correct derived numbers (76 per 100, about 8% traffic), but «افت نیم‌واحدی» is vague and the paragraph is long for a CEO."},
+  "B": {"natural": 3, "verbs_register": 4, "terminology": 4, "orthography": 4, "task": 4, "note": "Concise, but «یک‌چهارم خریدار کمتری» is clumsy and the traffic inference is stated without its assumption."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Clearest for a CEO («۲۱ از هر هزار» to «۱۶»), with a correct percentage-point wording, a stated assumption and a concrete next step."},
+  "rank": ["C", "A", "B"]
+ },
+ "seo-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 3, "orthography": 5, "task": 3, "note": "Engaging hook, but defines bounce as single-page visits (the old UA definition) while citing GA4, which is technically outdated."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 4, "task": 4, "note": "Correct GA4 definition, but «جستجوگر» is ambiguous (it can mean search engine) and the title has a parenthetical tag instead of a brand."},
+  "C": {"natural": 4, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Accurate GA4 definition plus the caveat that a high bounce rate is not always bad; meta and title are well sized. Minor ZWNJ inconsistency (جستجو)."},
+  "rank": ["C", "B", "A"]
+ },
+ "mkt-01": {
+  "A": {"natural": 4, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Warm and complete with five services, about 150 words; slightly stock phrasing («هم گوگل بپسندد، هم مشتری»), and the bold labels run into their lines."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 5, "task": 4, "note": "Distinctive and honest in voice, but «گزارش… چه نتیجه‌ای گرفت» is a grammatical slip, and the bracketed CTA is a placeholder."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 4, "orthography": 5, "task": 5, "note": "Concrete, warm and well structured with a clear CTA; «کلمه‌هایی» where «کلیدواژه‌ها» would be more professional."},
+  "rank": ["C", "A", "B"]
+ },
+ "core-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 4, "task": 5, "note": "Good edit; «نسخه جدید» has no ezafe mark, which is acceptable but less careful."},
+  "B": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Clean, natural rewrite that removes every passive and «می‌باشد»."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Same as B, with the standard «نسخهٔ» ezafe."},
+  "rank": ["C", "B", "A"]
+ },
+ "devops-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 4, "note": "Excellent log-to-step table and practical user advice (double-charge warning); no 502-vs-504 distinction and little on timeouts."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 5, "orthography": 3, "task": 4, "note": "Thorough, with a checklist and prevention, but uses Latin digits (502, 1.) in Persian prose, says the config test comes before restart after showing the restart, and over-claims «قطعاً»."},
+  "C": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Most complete and careful: verification steps, a backup, example output, a memory calculation and a clear 502-vs-504 section, all in natural Persian."},
+  "rank": ["C", "A", "B"]
+ },
+ "biz-01": {
+  "A": {"natural": 4, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 4, "note": "Sharp inference (at least 7% complete but late) and good actions, but first says part of the drop comes from shortages, which the data cannot show."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 3, "orthography": 4, "task": 4, "note": "Fill Rate is left untranslated and «هنوز» implies an unchanged prior value that was not given; the placeholder for the previous DIO is a good honest touch."},
+  "C": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 4, "task": 4, "note": "Clear explanations and a stepwise recommendation, but «دوره گردش موجودی» for DIO is loose and the slow-movers conclusion is speculative."},
+  "rank": ["A", "C", "B"]
+ },
+ "dataeng-01": {
+  "A": {"natural": 5, "verbs_register": 5, "terminology": 5, "orthography": 5, "task": 5, "note": "Polished architecture-doc tone and accurate concepts (retention, offset, watermark, state, ref); avoids Latin-initial lines; no code samples."},
+  "B": {"natural": 4, "verbs_register": 4, "terminology": 4, "orthography": 3, "task": 5, "note": "Most pedagogical, with Flink SQL and dbt examples and comparison tables, but several lines start with Latin words, it leans on clichés («ستون فقرات», «لحظه‌ای»), and the Flink example uses legacy window syntax."},
+  "C": {"natural": 4, "verbs_register": 5, "terminology": 4, "orthography": 5, "task": 5, "note": "Well structured and technically careful (dbt has no scheduler, procedural logic needs rewriting, dbt-sqlserver); «روال ذخیره‌شده» is less idiomatic for practitioners."},
+  "rank": ["A", "C", "B"]
+ }
+}

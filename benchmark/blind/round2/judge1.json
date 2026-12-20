@@ -1,0 +1,32 @@
+{
+"prog-02": {
+ "A": {"natural":4,"verbs_register":5,"terminology":4,"orthography":4,"task":3,"note":"Clear, warm junior-friendly explanation with a good then-vs-await comparison, but the common-mistake section contradicts itself ('runs without error' then shows a TypeError), the same function is declared twice in one snippet, and 'راه حل' lacks a half-space."},
+ "B": {"natural":5,"verbs_register":5,"terminology":5,"orthography":4,"task":5,"note":"Accurate and idiomatic ('زیر کاپوت'), checks res.ok, explains the forEach pitfall precisely including lost errors and Promise.all rejection; minor nits are 'تو در تو' without joining and the awkward 'Promiseی'."},
+ "winner": "B"
+},
+"data-02": {
+ "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":4,"note":"Fluent, PM-appropriate paragraph with a correct plain-language p-value interpretation and a sound plan, but the sample-size estimate (~50k, 'four times') is slightly low and it misses that the given p-value is inconsistent with a two-sided test."},
+ "B": {"natural":4,"verbs_register":5,"terminology":5,"orthography":5,"task":5,"note":"Catches that a two-sided test gives p≈0.19 and gives a correct ~55k/variant power estimate, a valuable correction, though it uses the common 'probability the difference is due to chance' misreading and the 'شرط/به شرط' wordplay is a bit clumsy."},
+ "winner": "B"
+},
+"seo-02": {
+ "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":5,"note":"Accurate, well-structured section with a handy bullet list of when canonical is needed, correct hint-not-directive and 301 caveats, and a solid meta description in clean orthography."},
+ "B": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":5,"note":"Equally accurate and slightly livelier prose ('به جان هم می‌افتند' for cannibalization, 'به حساب آن نوشته شود'), names the signals (internal links, sitemap) and gives a concise meta description; less scannable than A."},
+ "winner": "tie"
+},
+"mkt-02": {
+ "A": {"natural":5,"verbs_register":5,"terminology":4,"orthography":5,"task":4,"note":"Warm informal 'تو' voice and a nice subject line, but it states a concrete feature (live map tracking) as fact without a placeholder, and the list of changes makes it longer than a 'short' email."},
+ "B": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":5,"note":"Short, friendly without being cloying, adds preview text, invites feedback with a light touch ('دمتان گرم', 'دلخور نمی‌شویم'), and invents no product claims; the 'نوش جان' sign-off is slightly odd."},
+ "winner": "B"
+},
+"devops-02": {
+ "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":4,"note":"Polished blameless postmortem with a coherent dated timeline, three-layer root cause and owned action items, but every time, date and mechanism detail beyond the brief is invented and not marked as illustrative."},
+ "B": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":4,"note":"Sound structure and root-cause reasoning with honest placeholders for unknown facts, but it reads more as a template than a finished report and the timeline/actions are left mostly empty."},
+ "winner": "A"
+},
+"biz-02": {
+ "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":4,"task":5,"note":"Correct retention math (48 vs 61 of 100), explains expansion revenue for the board and gives three sensible actions, though one sentence is overlong and 'درآمد تکرارشونده ماهانه' misses the ezafe marker."},
+ "B": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":5,"note":"Frames the apparent paradox up front, correct math (52% vs 39% lost), adds the useful 'expansion has a ceiling' insight and gives a concrete board-level request with a deadline and a numeric target."},
+ "winner": "B"
+}
+}

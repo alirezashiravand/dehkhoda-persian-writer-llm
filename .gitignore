@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Organisation profiles that must not be published
+private/
+
+# Transfer leftovers
+_to_delete/
+
+# Build output
+dist/
+
+# Built examples (rebuild with tools/make_deck.py and make_report.py)
+examples/*.html
+examples/*.docx

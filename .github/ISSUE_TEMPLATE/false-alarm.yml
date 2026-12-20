@@ -1,0 +1,25 @@
+name: هشدار نادرست یا خطای پیدانشده / False alarm or miss
+description: ابزارها جمله درستی را خطا گرفتند یا خطایی را ندیدند
+labels: [checker]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: ابزار / Tool
+      options: [style_check.py, term_check.py, lookup.py, build_profile.py]
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: متن / Text
+      description: کوتاه‌ترین متنی که مشکل را نشان می‌دهد
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: انتظار / Expected
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+name: پیشنهاد اصطلاح / Term suggestion
+description: معادل تازه، اصلاح معادل یا شکل نادرستی که باید یکدست شود
+labels: [glossary]
+body:
+  - type: input
+    id: en
+    attributes:
+      label: اصطلاح انگلیسی / English term
+    validations:
+      required: true
+  - type: input
+    id: fa
+    attributes:
+      label: معادل پیشنهادی / Proposed Persian
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: حوزه / Domain
+      options: [programming, data-analysis, data-engineering, seo, marketing, devops, business-metrics, blockchain, other]
+    validations:
+      required: true
+  - type: dropdown
+    id: policy
+    attributes:
+      label: سیاست / Policy
+      options: ["translate — فقط فارسی", "keep — لاتین بماند", "both-first — بار اول فارسی (English)"]
+  - type: textarea
+    id: evidence
+    attributes:
+      label: شاهد / Evidence
+      description: کجا متخصصان این حوزه این شکل را به کار می‌برند؟ پیوند به متن حرفه‌ای، مصوبه فرهنگستان یا مستندات رسمی.
+    validations:
+      required: true

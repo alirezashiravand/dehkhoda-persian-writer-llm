@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Build a Persian HTML report (one self-contained file) from a JSON spec.
+
+    python3 tools/make_report.py report.json -o report.html
+    python3 tools/make_report.py report.json --check     # only validate the argument
+    python3 tools/make_report.py report.json --strict    # fail if the report concludes nothing
+
+The report shape is fixed so that it always argues something: a question as the title, an
+executive summary (answer, main evidence, recommendation), sections whose titles are findings
+and which each end with a «پس» sentence, a conclusion, what is still unknown, and next steps
+with an owner and a date. Spec format: modes/html-report.md and examples/report.json.
+"""
+import argparse
+import json
+import sys
+
+import _render as R
+
+
+def build(spec):
+    sm = spec.get("summary") or {}
+    intro = spec.get("introduction") or {}
+    sections = spec.get("sections", [])
+    out = ['<header class="rcover"><h1>%s</h1>%s<p class="meta">%s</p></header>' % (
+        R.t(spec.get("title", "")), '<p class="rsub">%s</p>' % R.t(spec["subtitle"]) if spec.get("subtitle") else "",
+        " | ".join(R.t(spec[k]) for k in ("team", "author", "date", "meta") if spec.get(k)))]
+    rows = "".join('<dt>%s</dt><dd%s>%s</dd>' % (k, ' class="big"' if f == "answer" else "", R.t(sm[f]))
+                   for f, k in (("answer", "پاسخ"), ("evidence", "دلیل اصلی"), ("recommendation", "توصیه"), ("unknown", "آنچه نمی‌دانیم")) if sm.get(f))
+    if rows:
+        out.append('<div class="ink"><div class="lbl">خلاصهٔ مدیریتی</div><dl class="sum">%s</dl></div>' % rows)
+    if intro:
+        src = intro.get("sources") or []
+        src = [src] if isinstance(src, str) else src
+        out.append('<section id="intro"><h2>مقدمه</h2><p>%s</p>%s<p>%s</p></section>' % (
+            R.t(intro.get("about", "")),
+            "<p>منابع داده:</p>" + R.bullets({"items": src}) if src else "", R.t(intro.get("scope", ""))))
+    toc = ['<li><a href="#intro">مقدمه</a></li>'] + ['<li><a href="#s%d">%s</a></li>' % (i, R.t(s.get("title", ""))) for i, s in enumerate(sections, 1)]
+    toc.append('<li><a href="#closing">جمع‌بندی</a></li>')
+    out.insert(2 if rows else 1, '<nav class="toc"><div class="lbl">فهرست مطالب</div><ol>%s</ol></nav>' % "".join(toc))
+    for i, s in enumerate(sections, 1):
+        so = '<p class="so"><b>پس:</b> %s</p>' % R.t(s["takeaway"]) if s.get("takeaway") else ""
+        out.append('<section id="s%d"><h2>%s</h2>%s%s</section>' % (i, R.t(s.get("title", "")), R.render_blocks(s.get("blocks")), so))
+    paras = R.summary_paragraphs(spec)
+    if paras:
+        out.append('<section id="closing"><h2>جمع‌بندی</h2>%s</section>' % "".join("<p>%s</p>" % R.t(p) for p in paras))
+    for c in spec.get("caveats", []):
+        out.append(R.callout({"kind": "caution", "text": c}))
+    if spec.get("next_steps"):
+        rows = [[n.get("action"), n.get("owner"), n.get("due")] for n in spec["next_steps"]]
+        out.append("<section><h2>قدم‌های بعدی</h2>%s</section>" % R.table({"columns": ["اقدام", "مسئول", "تا تاریخ"], "rows": rows}))
+    return '<main class="report">%s</main>' % "".join(out)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("spec")
+    ap.add_argument("-o", "--out")
+    ap.add_argument("--theme")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--no-embed-fonts", action="store_true")
+    args = ap.parse_args(argv)
+    with open(args.spec, encoding="utf-8") as fh:
+        spec = R.prepare_report(json.load(fh))
+    warnings = R.validate_report(spec)
+    for w in warnings:
+        print("هشدار: " + w, file=sys.stderr)
+    if args.check or (args.strict and warnings):
+        print("%d هشدار" % len(warnings))
+        return 1 if warnings else 0
+    out = args.out or args.spec.rsplit(".", 1)[0] + ".html"
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(R.page(spec.get("title", "گزارش"), build(spec), "is-report", args.theme or spec.get("theme"), not args.no_embed_fonts))
+    print("%s: %d بخش، %d هشدار" % (out, len(spec.get("sections", [])), len(warnings)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

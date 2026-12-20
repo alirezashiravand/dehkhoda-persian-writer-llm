@@ -1,0 +1,42 @@
+{
+ "prog-01": {
+  "A": "reference",
+  "B": "none",
+  "C": "dehkhoda"
+ },
+ "data-01": {
+  "A": "reference",
+  "B": "none",
+  "C": "dehkhoda"
+ },
+ "seo-01": {
+  "A": "none",
+  "B": "dehkhoda",
+  "C": "reference"
+ },
+ "mkt-01": {
+  "A": "none",
+  "B": "reference",
+  "C": "dehkhoda"
+ },
+ "core-01": {
+  "A": "dehkhoda",
+  "B": "reference",
+  "C": "none"
+ },
+ "devops-01": {
+  "A": "reference",
+  "B": "none",
+  "C": "dehkhoda"
+ },
+ "biz-01": {
+  "A": "reference",
+  "B": "none",
+  "C": "dehkhoda"
+ },
+ "dataeng-01": {
+  "A": "reference",
+  "B": "none",
+  "C": "dehkhoda"
+ }
+}

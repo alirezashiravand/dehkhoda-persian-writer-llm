@@ -1,0 +1,32 @@
+{
+ "prog-02": {
+  "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":4,"task":3,"note":"Fluent, well-localized prose (پرامیس، ناهمگام، کال‌بک) with Persian code comments, but the error section contradicts itself ('بی‌خطا اجرا می‌شود' then shows a TypeError), 'راه حل' lacks a half-space, and showOrders is declared twice."},
+  "B": {"natural":4,"verbs_register":4,"terminology":4,"orthography":3,"task":5,"note":"Technically accurate and deeper (res.ok check, unhandled rejections, Promise.all fail-fast), but has a calque ('زیر کاپوت'), the awkward 'Promiseی', mixed English terms (callbackها) and English-only code comments for a Persian junior."},
+  "winner": "B"
+ },
+ "data-02": {
+  "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":4,"note":"Clean, correct frequentist reading of p=0.09 and a sound recommendation, but it accepts the given p-value without noticing that these numbers give two-sided p≈0.19, and it rounds the required sample to ~50k when ~55k is closer."},
+  "B": {"natural":4,"verbs_register":4,"terminology":4,"orthography":5,"task":4,"note":"Correctly notes that a two-sided test gives p≈0.19 and estimates ~55k per arm accurately, but misreads the p-value as the probability the difference is chance, and the 'به شرط... یک شرط معقول' wordplay is clumsy."},
+  "winner": "B"
+ },
+ "seo-02": {
+  "A": {"natural":4,"verbs_register":5,"terminology":5,"orthography":5,"task":5,"note":"Accurate and complete (cross-domain republishing, canonical is a hint, 301 alternative), with a usable meta description, though 'نسخه‌ی با www' is a bit stiff and the bullet list reads like a template."},
+  "B": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":4,"note":"More idiomatic ('به جان هم می‌افتند', 'اعتبار بقیه به حساب آن نوشته شود') with the standard term 'توضیحات متا', but the meta description wrongly implies canonical prevents duplicate content."},
+  "winner": "B"
+ },
+ "mkt-02": {
+  "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":5,"note":"Warm informal تو voice that never turns cute, a good subject line, concrete 'what changed' reasons to return, a clear code and CTA and a nice sign-off, though it runs a bit long for 'کوتاه'."},
+  "B": {"natural":5,"verbs_register":4,"terminology":5,"orthography":5,"task":5,"note":"Tight and emotionally smart (asks for feedback, 'نوش جان', bonus preheader), but slang 'دمتان گرم' clashes slightly with the شما register, and the first-person button 'سفارش بدهم' is debatable."},
+  "winner": "B"
+ },
+ "devops-02": {
+  "A": {"natural":5,"verbs_register":5,"terminology":5,"orthography":5,"task":3,"note":"Excellent idiomatic SRE Persian (آماده‌به‌کار، شکست بی‌صدا، three-layer root cause) and dates that match the calendar, but it invents unflagged facts (domain, exact times, provider-credential cause, owners) in a document of record."},
+  "B": {"natural":4,"verbs_register":4,"terminology":4,"orthography":5,"task":4,"note":"Honest structure that uses placeholders for unknowns and has a sound root cause and actions, but it is thinner, uses the loanword 'آنکال', and the 'یا... یا' alert sentence hedges where it should ask for the facts."},
+  "winner": "B"
+ },
+ "biz-02": {
+  "A": {"natural":4,"verbs_register":5,"terminology":4,"orthography":4,"task":5,"note":"Correct retention math (48 vs 61 of 100) and three clear actions, but the paragraph is long and repetitive and 'درآمد تکرارشونده ماهانه' is missing its ezafe."},
+  "B": {"natural":5,"verbs_register":5,"terminology":5,"orthography":4,"task":4,"note":"Board-ready framing with correct annual-loss figures (52% vs 39%), the expansion-ceiling insight and a concrete ask with a deadline, but it speculates about 'larger customers', uses the loanword 'پلن' and leaves a '[یک ماه]' placeholder."},
+  "winner": "B"
+ }
+}

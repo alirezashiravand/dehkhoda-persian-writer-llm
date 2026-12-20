@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests and glossary checks
+        run: python -m unittest discover tests -v
+      - name: Tool benchmark (held-out split)
+        run: python benchmark/run_tools.py --split test
+      - name: Fixer benchmark (held-out split)
+        run: python benchmark/run_fix.py --split test
+      - name: Example deck and report build without warnings
+        run: |
+          python tools/make_deck.py examples/deck.json --strict -o /tmp/deck.html
+          python tools/make_deck.py examples/components.json --strict -o /tmp/components.html
+          python tools/make_report.py examples/report.json --strict -o /tmp/report.html
+          python tools/make_docx.py examples/report.json --strict -o /tmp/report.docx
+          python tools/check_file.py /tmp/report.docx
+      - name: Bundled data and fonts present
+        run: |
+          python -c "import gzip; gzip.open('data/words.tsv.gz').read(10)"
+          python scripts/install_fonts.py --list
+      - name: Generated files are up to date
+        run: |
+          python scripts/build_universal.py
+          for p in profiles/*/; do python tools/build_profile.py "$(basename "$p")"; done
+          git diff --exit-code -- universal profiles
