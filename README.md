@@ -23,8 +23,20 @@
 
 ## Install
 
+The skill follows the open Agent Skills format (a folder with `SKILL.md`), so the same package works in several products. Menu names change often; each section links to the vendor's own guide.
+
+### Claude (web, desktop, mobile)
+
+1. Download `persian-writer-dehkhoda.skill` from the [latest release](https://github.com/alirezashiravand/dehkhoda-persian-writer-llm/releases/latest).
+2. In Claude, open **Customize → Skills** (in some layouts: **Plugins → Add**), choose **Upload a skill** and select the file.
+3. Make sure **Code execution and file creation** is on under Settings → Capabilities; the checkers and builders need it.
+
+Guide: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+### Claude Code
+
 ```bash
-# Claude Code plugin
+# as a plugin (adds the four slash commands)
 /plugin marketplace add alirezashiravand/dehkhoda-persian-writer-llm
 /plugin install persian-writer-dehkhoda@persian-writer-dehkhoda
 
@@ -32,8 +44,50 @@
 git clone https://github.com/alirezashiravand/dehkhoda-persian-writer-llm ~/.claude/skills/persian-writer-dehkhoda
 ```
 
-- **Claude apps**: download `persian-writer-dehkhoda.skill` from the latest release and upload it under Settings → Skills.
-- **Other models**: paste [`universal/dehkhoda-core.md`](universal/dehkhoda-core.md) into the system prompt.
+### ChatGPT
+
+**With Skills** (plans and workspaces where Skills are available):
+
+1. Download `persian-writer-dehkhoda.skill` from the latest release. If the uploader accepts only `.zip`, rename the file to `persian-writer-dehkhoda.zip`; the content is the same.
+2. In the sidebar open **Plugins → Skills**, choose **Add → Upload from your computer** and select the file.
+3. Ask for Persian text, or call the skill by typing `@` and picking it.
+
+Guide: [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+
+**Without Skills** (any plan): create a Project or a custom GPT, upload [`universal/dehkhoda-full.md`](universal/dehkhoda-full.md) as a file, and paste the short instruction below.
+
+### Gemini
+
+1. On gemini.google.com (or the Mac app) create a new **skill**.
+2. Paste the short instruction below as the skill's instructions.
+3. Upload [`universal/dehkhoda-full.md`](universal/dehkhoda-full.md) as the skill's file. If `.md` is refused, rename it to `.txt`. Archives such as `.skill` or `.zip` cannot be uploaded there.
+
+Guide: [About the transition from Gems to skills](https://support.google.com/gemini/answer/18560919).
+
+### Any other model
+
+Paste [`universal/dehkhoda-core.md`](universal/dehkhoda-core.md) (core rules, about 41 KB) into the system prompt, or attach [`universal/dehkhoda-full.md`](universal/dehkhoda-full.md) (all rules and glossaries, about 290 KB) as a file.
+
+### Short instruction for ChatGPT projects, custom GPTs and Gemini
+
+```text
+Whenever you write, edit or translate Persian (Farsi), follow the attached file dehkhoda-full.md:
+simple active verbs, «است» instead of «می‌باشد», correct ZWNJ, Persian punctuation and digits,
+and one Persian term per concept, taken from the glossaries in the file.
+A report or analysis must state its answer first, give evidence, and end with a conclusion and a next step.
+Never invent numbers, names or dates; use a placeholder such as «[نام مسئول]».
+```
+
+### What works where
+
+| | Rules and glossaries | Checkers and auto-fix | Deck, HTML and Word builders | Slash commands |
+|---|---|---|---|---|
+| Claude with the skill | yes | yes | yes | by asking in words |
+| Claude Code plugin | yes | yes | yes | yes |
+| ChatGPT with Skills | yes | where the workspace can run code | where the workspace can run code | by asking in words |
+| ChatGPT project or GPT, Gemini skill, other models | yes | no (apply the checklist by hand) | no | no |
+
+The tools are plain Python 3.8+ with no dependencies, so you can also run them yourself on any text a model produced: `python3 tools/fix.py draft.md --write`.
 
 ## Usage
 

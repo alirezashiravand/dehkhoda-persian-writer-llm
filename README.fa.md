@@ -4,11 +4,12 @@
 
 ## نصب
 
-```bash
-git clone https://github.com/alirezashiravand/dehkhoda-persian-writer-llm ~/.claude/skills/persian-writer-dehkhoda
-```
+- **Claude:** فایل `persian-writer-dehkhoda.skill` را از [آخرین انتشار](https://github.com/alirezashiravand/dehkhoda-persian-writer-llm/releases/latest) بگیرید و در «Customize ← Skills» بارگذاری کنید.
+- **Claude Code:** `git clone https://github.com/alirezashiravand/dehkhoda-persian-writer-llm ~/.claude/skills/persian-writer-dehkhoda`
+- **ChatGPT:** همان فایل را در «Plugins ← Skills ← Add ← Upload from your computer» بارگذاری کنید. اگر Skills ندارید، `universal/dehkhoda-full.md` را در یک Project یا GPT بارگذاری کنید.
+- **Gemini:** یک skill بسازید و `universal/dehkhoda-full.md` را به آن بدهید.
 
-در اپ Claude: فایل `persian-writer-dehkhoda.skill` را از آخرین انتشار بگیرید و در «Settings ← Skills» بارگذاری کنید.
+جزئیات هر کدام و دستور کوتاهی که باید کنار فایل بگذارید در [README.md](README.md#install) است.
 
 ## استفاده
 
