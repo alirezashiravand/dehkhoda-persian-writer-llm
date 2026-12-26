@@ -19,7 +19,7 @@
 - **Checkers**: style and verbs, term consistency, spell-check with a 194,000-word list
 - **Persian files**: right-to-left fixes for Word and PowerPoint, checks for PDF and HTML, Vazirmatn and Lalezar fonts
 - **Themes**: your organisation's colours and font for decks and reports
-- **No dependencies**: Python 3.8+, standard library only; 83 tests
+- **No dependencies**: Python 3.8+, standard library only; 85 tests
 
 ## Install
 
@@ -198,6 +198,15 @@ Against [persian-writing](https://github.com/ali2000hos/persian-writing), on hel
 | Blind test of model output (12 judgements) | 2 wins | **9 wins** |
 
 In the blind test our language scores were ahead or level, but persian-writing won on content accuracy. The "content accuracy" and "conclusion and argument" rules were added after that and have not been re-measured. Method, every output and a feature comparison: [`benchmark/RESULTS.md`](benchmark/RESULTS.md).
+
+## What the skill runs on your machine
+
+Nothing runs by itself: there are no hooks, no MCP servers and no background processes. The skill contains Python scripts (standard library only) that Claude runs when a task calls for them, or that you run yourself.
+
+- **Network:** no script connects to the internet or sends data anywhere.
+- **Files:** the scripts read the files you point them at and write only the output you ask for (`--write`, `-o`).
+- **Other programs:** `tools/make_docx.py` starts a local headless Chrome (or Playwright, if installed) to turn a chart into a PNG; `tools/check_file.py` calls `pdftotext` and `pdffonts` when they are installed; `scripts/install_fonts.py` copies the bundled fonts into your user font folder and, on Linux, runs `fc-cache`. It runs only when you call it.
+- **Bundled data:** `data/words.tsv.gz` is a compressed word list from hazm (MIT), read by the spell-checker.
 
 ## Language
 

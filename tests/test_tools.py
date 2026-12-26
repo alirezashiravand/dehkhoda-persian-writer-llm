@@ -510,6 +510,25 @@ class Render(unittest.TestCase):
         for word in ("زیرعنوان", "تیم", "نویسنده", "تاریخ", "منابع داده", "زیرنویس", "ارجاع داده نشده", "شرح یا جمع‌بندی"):
             self.assertIn(word, warnings, word)
 
+    def test_long_heading_warns_and_sections_are_numbered(self):
+        spec = example("report.json")
+        spec["sections"][0]["id"] = "first"
+        spec["closing_summary"][0] += " {ref:first}"
+        spec["sections"][1]["title"] = "افت نرخ تبدیل فقط در موبایل و فقط در گام پرداخت دیده می‌شود و از روز انتشار صفحهٔ تازه شروع شده است"
+        spec = _render.prepare_report(spec)
+        self.assertIn("تیتر بلند است", " ".join(_render.validate_report(spec)))
+        html = make_report.build(spec)
+        self.assertIn('<span class="no">۲</span>', html)
+        self.assertIn("بخش ۱", html)
+
+    def test_report_text_is_13px_and_fills_are_tinted(self):
+        css = open(os.path.join(ROOT, "tools", "render.css"), encoding="utf-8").read()
+        rule = re.search(r"\.report\{[^}]*\}", css).group(0)
+        self.assertIn("font-size:13px", rule)
+        self.assertIn("--fill:color-mix(in srgb,var(--accent)", css)
+        self.assertIn("@page{size:A4", css)
+        self.assertNotIn(".report section{break-inside:avoid}", css)
+
     def test_figures_are_numbered_and_references_resolve(self):
         spec = _render.prepare_report(example("report.json"))
         self.assertEqual(_render.validate_report(spec), [])

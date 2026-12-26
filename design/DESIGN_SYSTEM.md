@@ -25,8 +25,9 @@ All are CSS variables in `tools/render.css`; an organisation theme can override 
 | Body text | `--ink-2` | `#3d3d3d` | paragraphs |
 | Secondary text | `--ink-3` | `#666` | axis labels, captions |
 | Muted | `--ink-4` | `#9c9c9c` | empty state, previous period |
-| Rule | `--rule` | `#e4e4e7` | dividers, grid lines |
-| Fill | `--fill` | `#f4f4f5` | table header, bar track |
+| Rule | `--rule` | accent 14% over grey | dividers, grid lines |
+| Fill | `--fill` | accent 6% over white | text backgrounds: contents box, «پس» line, finding box, bar track |
+| Fill, stronger | `--fill-2` | accent 11% over white | table header, section number badge |
 | Message box | `--dark` | `#16202e` | cover, message, executive summary |
 | Accent | `--accent` | `#257de0` | label above a title, current step |
 | Series 1 to 3 | `--s1`, `--s2`, `--s3` | `#257de0`, `#f47230`, `#00b894` | chart series, in this fixed order |
@@ -38,6 +39,7 @@ All are CSS variables in `tools/render.css`; an organisation theme can override 
 - **Never use a status colour for a chart series**, or the reverse. Green means "on track", not "series four".
 - **No more than three series in one chart.** Move the fourth to a second chart or fold it into «سایر».
 - **A continuous value has one hue** that runs from light to dark (heatmap), never a rainbow.
+- **A background behind text is never flat grey.** `--fill`, `--fill-2`, `--rule` and `--page` are mixed from `--accent`, so every surface carries a little of the theme's hue and follows the theme when the accent changes.
 - An organisation theme changes `--accent`, `--dark`, the text colours and the font; status colours stay fixed.
 
 ### Status
@@ -55,13 +57,24 @@ Computed from value and target (`higher_is_better: false` for metrics such as ti
 
 The default font is Vazirmatn (embedded in the output file). Line height 1.9 to 2.
 
+**Report** (HTML and PDF): a modular scale with ratio 1.25 from a 13 px body. Body text is never larger than 13 px; headings step up from it.
+
+| Role | Size (px) / weight |
+|---|---|
+| Report title (h1) | 26 / 900 (32 on the printed cover) |
+| Section title (h2) | 20 / 800 |
+| Sub-heading (h3) | 16 / 700 |
+| Body, «پس» line | 13 / 400 |
+| Table cell, finding box, caveat | 12.5 |
+| Caption, table header, labels | 11.5 |
+
+**Deck** (1280 by 720 slide, read from a distance):
+
 | Role | Size (px) / weight |
 |---|---|
 | Cover title | 52 / 900 |
 | Slide title | 30 / 900 |
-| Report section title | 21 / 900 |
 | Metric card number | 26 / 900 |
-| Report body | 15.5 / 400 |
 | Slide body | 15 / 400 |
 | Labels and captions | 12 to 13 / 700 |
 
@@ -182,6 +195,8 @@ Rules: `core/report-structure.md`. In a report (HTML or Word):
 - Every chart and image is numbered «شکل ۱، شکل ۲…» and every table «جدول ۱، جدول ۲…», in order of appearance. `table`, `comparison`, `options` and `metric_list` count as tables; other data blocks and images as figures.
 - The caption sits under the block, centred, in the caption style: bold number, then the text.
 - `{ref:id}` in any text field becomes the figure's number. A figure that is never referred to raises a warning.
+- Sections are numbered (a badge before the heading); `{ref:id}` with a section's `id` becomes «بخش ۳».
+- `finding` and `message` are optional in a report: use them only when they say something the surrounding text and the «پس» line do not.
 - The table of contents is built from section titles: linked in HTML, a real field in Word.
 - In Word, charts are embedded as PNG rendered from these same components at 2x; tables and lists are native.
 
@@ -189,7 +204,7 @@ Rules: `core/report-structure.md`. In a report (HTML or Word):
 
 - Every chart has `role="img"` and a label, and every point and bar shows its value on hover.
 - Status and "below target" read without colour (word, sign shape, hatch).
-- Print: each slide is one 1280 by 720 page; a report has 14 mm margins. Background colours are kept in print.
+- Print: each slide is one 1280 by 720 page. A report prints on A4 with the cover on its own page; a section runs on across pages, while a table row, a figure with its caption, a «پس» line and a callout are never split, and a heading stays with the text after it. Background colours are kept in print.
 - The font is embedded in the file; the output looks the same offline and on any machine.
 
 ## 8. Adding a component

@@ -57,6 +57,26 @@ correct ZWNJ (می‌شود، کتاب‌ها، بزرگ‌تر); Persian punctu
 - **هر بخش یک جملهٔ «پس» دارد:** این بخش برای تصمیم خواننده چه معنایی دارد؟ اگر چنین جمله‌ای ندارد، بخش را حذف کن یا به پیوست ببر.
 - **زیر هر نمودار و جدول دو خط:** «یافته:» (نمودار چه نشان می‌دهد) و «پیام:» (برای تصمیم چه معنی دارد).
 
+#### تیتر بی‌بافت خوانده می‌شود
+
+خواننده تیتر را پیش از متن می‌بیند: در فهرست مطالب، در نتیجهٔ جست‌وجو، یا وقتی صفحه را مرور می‌کند. در آن لحظه جمله‌ای دور و برش نیست که معنای واژه را روشن کند. برچسب نمودار، عنوان ستون جدول و متن دکمه هم همین وضع را دارند. پس سه قاعده:
+
+1. **واژه‌ای که دو جور خوانده می‌شود در تیتر نیاید.** بعضی واژه‌ها هم صفت‌اند و هم اسم، یا دو معنای دور از هم دارند. در جمله بافت کمک می‌کند؛ در تیتر خواننده معنای رایج‌تر را برمی‌دارد.
+2. **تیتر و متن یک چیز را با یک نام بخوانند.** اگر تیتر چیزی را نام می‌برد، متنِ همان بخش هم همان نام را به کار ببرد. دو نام برای یک چیز خواننده را به این فکر می‌اندازد که دو چیز در کار است.
+3. **تیتر با نامِ خود موضوع شروع شود، نه با استعاره.** استعاره و طعنه جایش در متن است، بعد از این‌که خواننده فهمید موضوع چیست.
+
+<!-- dehkhoda-ignore-start -->
+| تیتر | مشکل | بهتر |
+|---|---|---|
+| محبوب تازهٔ خانه‌ها | «محبوب» اول «پرطرفدار» خوانده می‌شود، نه «معشوق» | همدم هوش مصنوعی برای خانه |
+| دستیار رومیزی (و در متن: «همراه»، «همدم»، «رفیق مجازی») | یک چیز، چهار نام | یکی را بردار و تا آخر نگه دار |
+| ستارهٔ این فصل | معلوم نیست ستاره آدم است، محصول است یا امتیاز | پرفروش‌ترین کالای پاییز |
+<!-- dehkhoda-ignore-end -->
+
+**آزمون:** تیتر را جدا از متن به کسی نشان بده که موضوع را نمی‌داند. اگر پرسید «یعنی چه؟» یا چیز دیگری فهمید، تیتر را عوض کن.
+
+این ایراد از واژه‌نامه درنمی‌آید و ابزارها آن را نمی‌گیرند، چون هر دو واژه درست‌اند؛ ایراد در جای واژه است. باید خودت تیترها را یکی‌یکی با این سه قاعده بخوانی.
+
 ### ۴. جمع‌بندی تکرار نیست؛ تصمیم است
 
 جمع‌بندی خوب چهار چیز دارد:
@@ -86,9 +106,10 @@ correct ZWNJ (می‌شود، کتاب‌ها، بزرگ‌تر); Persian punctu
 - **گام ۲ را با عدد واقعی و هدف کنار هم بنویس** و وضعیت را با واژه بگو، نه فقط رنگ: «در مسیر»، «نزدیک هدف»، «دور از هدف»، «سنجیده نشده».
 - **چیزی را که سنجیده نشده خالی بگذار** و تاریخ سنجش را بنویس؛ عدد نساز.
 
-### ۶. سه آزمون پیش از تحویل
+### ۶. چهار آزمون پیش از تحویل
 
 - **آزمون تیتر:** فقط تیترها و جملهٔ اول هر بند را بخوان. داستان کامل است؟
+- **آزمون تیترِ تنها:** هر تیتر را جدا از متنش بخوان. فقط یک معنا دارد؟ همان نامی را به کار می‌برد که متن؟
 - **آزمون «خب که چی؟»:** بعد از هر بند بپرس «خب که چی؟». اگر جوابی در متن نیست، یا اضافه‌اش کن یا بند را بردار.
 - **آزمون آسانسور:** اگر خواننده فقط خلاصه را بخواند، می‌تواند تصمیم بگیرد؟
 
@@ -126,7 +147,7 @@ Applies to every report that explains or interprets something, in any format: Wo
 | 1 | **Cover page**: title (what the report is about), subtitle, team, author, date | `title`, `subtitle`, `team`, `author`, `date` | every key is filled |
 | 2 | **Introduction** («مقدمه»): what the report says, where the data comes from, what will be explained or interpreted | `introduction.about`, `.sources[]`, `.scope` | all three are present |
 | 3 | **Table of contents** («فهرست مطالب») | built automatically from section titles | nothing to write |
-| 4 | **Concrete headings**: a heading states the finding of its section. No abstract labels, and no heading copied from a book, article or another report | `sections[].title` | abstract labels («نتایج»، «تحلیل»، «بررسی X») are rejected |
+| 4 | **Concrete headings**: a heading states the finding of its section in one line (70 characters at most). No abstract labels, and no heading copied from a book, article or another report | `sections[].title` | abstract labels («نتایج»، «تحلیل»، «بررسی X») and headings longer than 70 characters are rejected |
 | 5 | **Caption and reference number** under every image, chart and table, and a reference to it in the text | `caption`, `id` on the block; `{ref:id}` in any text | caption present; each figure is cited at least once |
 | 6 | **Bullet lists are introduced or summed up** | `intro` and/or `summary` on a `bullets` block | at least one of the two |
 | 7 | **Closing summary** («جمع‌بندی»): a few paragraphs that gather the whole report | `closing_summary[]` | at least two paragraphs |
@@ -155,9 +176,15 @@ The parts always appear in this order: cover, table of contents, executive summa
 | نتایج | صفحهٔ پرداخت تازه محتمل‌ترین علت است |
 <!-- dehkhoda-ignore-end -->
 
+Keep a heading to one line: one finding, without its numbers and side clauses. «باز شدن لینک در اپلیکیشن علت شکاف نیست» is a heading; the count of lost sessions belongs in the text under it. Sections are numbered automatically; give a section an `id` and write `{ref:id}` to get «بخش ۳» instead of typing the number.
+
+A heading is read without context (in the table of contents, in search results, while skimming), so three more rules apply, to chart labels, column titles and button text as well: no word that reads two ways, the same name for a thing in the heading and in the text under it, and the subject's own name before any metaphor. Details and examples: `core/reasoning.md`, «تیتر بی‌بافت خوانده می‌شود». No tool catches these; read each heading on its own.
+
 Write headings in your own words. A phrase lifted from a known title, slogan or someone else's report does not belong in a heading.
 
 **Figures and tables.** Charts and images are numbered «شکل ۱، شکل ۲»; tables are numbered «جدول ۱، جدول ۲». Numbering is automatic. The caption says what is shown, with unit and period: «شکل ۲: نرخ تکمیل پرداخت در مهر و آبان، به تفکیک دستگاه (٪)». The text must point at the figure before or right after it: «همان‌طور که {ref:pay} نشان می‌دهد…» becomes «همان‌طور که شکل ۲ نشان می‌دهد…». A figure nobody refers to is decoration; remove it or use it.
+
+**Say each thing once.** The paragraph before a table introduces it, the caption names it, and the «پس» line draws the consequence. `finding` and `message` under a figure are optional: add them only when they say something those three do not. A finding that repeats the sentence above the table makes the reader read it twice.
 
 **Bullet lists.** A list is evidence, not a conclusion. Open it with a sentence that says what the items are, or close it with a sentence that says what they add up to. Better: both.
 
@@ -179,10 +206,10 @@ Write headings in your own words. A phrase lifted from a known title, slogan or 
   "introduction": {"about": "…", "sources": ["…", "…"], "scope": "…"},
   "summary": {"answer": "…", "evidence": "…", "recommendation": "…", "unknown": "…"},
   "sections": [
-    {"title": "a full sentence: the finding",
+    {"id": "pay-step", "title": "a full sentence, one line: the finding",
      "blocks": [
        {"type": "text", "text": "… {ref:pay} …"},
-       {"type": "bars", "id": "pay", "caption": "…", "finding": "…", "message": "…", "labels": [], "values": []},
+       {"type": "bars", "id": "pay", "caption": "…", "labels": [], "values": []},
        {"type": "bullets", "intro": "…", "items": ["…"], "summary": "…"}
      ],
      "takeaway": "the «پس» sentence"}

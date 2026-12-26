@@ -21,33 +21,41 @@ def build(spec):
     sm = spec.get("summary") or {}
     intro = spec.get("introduction") or {}
     sections = spec.get("sections", [])
-    out = ['<header class="rcover"><h1>%s</h1>%s<p class="meta">%s</p></header>' % (
+    no = lambda n, dot="": '<span class="no">%s%s</span>' % (R.fa(n), dot)
+    meta = "".join("<dt>%s</dt><dd>%s</dd>" % (label, R.t(spec[key])) for key, label in
+                   (("team", "تیم"), ("author", "نویسنده"), ("date", "تاریخ"), ("meta", "دامنه")) if spec.get(key))
+    out = ['<header class="rcover">%s<h1>%s</h1>%s%s</header>' % (
+        '<p class="kick">%s</p>' % R.t(spec["kicker"]) if spec.get("kicker") else "",
         R.t(spec.get("title", "")), '<p class="rsub">%s</p>' % R.t(spec["subtitle"]) if spec.get("subtitle") else "",
-        " | ".join(R.t(spec[k]) for k in ("team", "author", "date", "meta") if spec.get(k)))]
+        '<dl class="rmeta">%s</dl>' % meta if meta else "")]
     rows = "".join('<dt>%s</dt><dd%s>%s</dd>' % (k, ' class="big"' if f == "answer" else "", R.t(sm[f]))
                    for f, k in (("answer", "پاسخ"), ("evidence", "دلیل اصلی"), ("recommendation", "توصیه"), ("unknown", "آنچه نمی‌دانیم")) if sm.get(f))
     if rows:
         out.append('<div class="ink"><div class="lbl">خلاصهٔ مدیریتی</div><dl class="sum">%s</dl></div>' % rows)
+    toc = ['<li><span class="no"></span><a href="#intro">مقدمه</a></li>'] if intro else []
+    toc += ['<li>%s<a href="#s%d">%s</a></li>' % (no(i, "."), i, R.t(s.get("title", ""))) for i, s in enumerate(sections, 1)]
+    paras = R.summary_paragraphs(spec)
+    for anchor, label, present in (("closing", "جمع‌بندی", paras), ("limits", "محدودیت‌ها", spec.get("caveats")), ("next", "قدم‌های بعدی", spec.get("next_steps"))):
+        if present:
+            toc.append('<li><span class="no"></span><a href="#%s">%s</a></li>' % (anchor, label))
+    out.append('<nav class="toc"><div class="lbl">فهرست مطالب</div><ol>%s</ol></nav>' % "".join(toc))
     if intro:
         src = intro.get("sources") or []
         src = [src] if isinstance(src, str) else src
         out.append('<section id="intro"><h2>مقدمه</h2><p>%s</p>%s<p>%s</p></section>' % (
             R.t(intro.get("about", "")),
             "<p>منابع داده:</p>" + R.bullets({"items": src}) if src else "", R.t(intro.get("scope", ""))))
-    toc = ['<li><a href="#intro">مقدمه</a></li>'] + ['<li><a href="#s%d">%s</a></li>' % (i, R.t(s.get("title", ""))) for i, s in enumerate(sections, 1)]
-    toc.append('<li><a href="#closing">جمع‌بندی</a></li>')
-    out.insert(2 if rows else 1, '<nav class="toc"><div class="lbl">فهرست مطالب</div><ol>%s</ol></nav>' % "".join(toc))
     for i, s in enumerate(sections, 1):
         so = '<p class="so"><b>پس:</b> %s</p>' % R.t(s["takeaway"]) if s.get("takeaway") else ""
-        out.append('<section id="s%d"><h2>%s</h2>%s%s</section>' % (i, R.t(s.get("title", "")), R.render_blocks(s.get("blocks")), so))
-    paras = R.summary_paragraphs(spec)
+        out.append('<section id="s%d"><h2>%s%s</h2>%s%s</section>' % (i, no(i), R.t(s.get("title", "")), R.render_blocks(s.get("blocks")), so))
     if paras:
         out.append('<section id="closing"><h2>جمع‌بندی</h2>%s</section>' % "".join("<p>%s</p>" % R.t(p) for p in paras))
-    for c in spec.get("caveats", []):
-        out.append(R.callout({"kind": "caution", "text": c}))
+    if spec.get("caveats"):
+        out.append('<section id="limits"><h2>محدودیت‌ها</h2>%s</section>' % "".join(R.callout({"kind": "caution", "text": c}) for c in spec["caveats"]))
     if spec.get("next_steps"):
         rows = [[n.get("action"), n.get("owner"), n.get("due")] for n in spec["next_steps"]]
-        out.append("<section><h2>قدم‌های بعدی</h2>%s</section>" % R.table({"columns": ["اقدام", "مسئول", "تا تاریخ"], "rows": rows}))
+        table = R.table({"columns": ["اقدام", "مسئول", "تا تاریخ"], "rows": rows}).replace('class="tbl"', 'class="tbl tight"', 1)
+        out.append('<section id="next"><h2>قدم‌های بعدی</h2>%s</section>' % table)
     return '<main class="report">%s</main>' % "".join(out)
 
 

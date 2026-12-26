@@ -1,8 +1,12 @@
 /* Dehkhoda render theme. Override any variable from a theme.json ("vars"). */
 :root{--font:Vazirmatn,Tahoma,sans-serif;
---ink:#191919;--ink-2:#3d3d3d;--ink-3:#666;--ink-4:#9c9c9c;--rule:#e4e4e7;--fill:#f4f4f5;--surface:#fff;--page:#e9eaed;--dark:#16202e;--on-dark:#fff;
+--ink:#191919;--ink-2:#3d3d3d;--ink-3:#666;--ink-4:#9c9c9c;--rule:#dfe5ee;--fill:#f2f6fc;--fill-2:#e8eff9;--surface:#fff;--page:#e6eaf0;--dark:#16202e;--on-dark:#fff;
 --accent:#257de0;--s1:#257de0;--s2:#f47230;--s3:#00b894;--prev:#c4c7cc;
 --good:#0aac23;--watch:#fbb315;--bad:#dc3c3d;--good-t:#006c10;--watch-t:#7a5200;--bad-t:#a61b1c;--good-bg:#e9f7ec;--watch-bg:#fff5db;--bad-bg:#fdecec}
+/* Neutral surfaces carry a little of the accent hue, so a text background never reads as flat grey. */
+@supports (color:color-mix(in srgb,#000,#fff)){:root{
+--fill:color-mix(in srgb,var(--accent) 6%,#fff);--fill-2:color-mix(in srgb,var(--accent) 11%,#fff);
+--rule:color-mix(in srgb,var(--accent) 14%,#e6e6e9);--page:color-mix(in srgb,var(--accent) 7%,#ecedef)}}
 *{box-sizing:border-box}
 html{background:var(--page)}
 body{margin:0;color:var(--ink-2);font:400 15px/1.9 var(--font);-webkit-font-smoothing:antialiased}
@@ -191,25 +195,57 @@ body.present .frame{display:none;width:min(100vw,calc(100vh * 16 / 9))}
 body.present .frame.cur{display:block}
 body.present .slide{border-radius:0;box-shadow:none}
 
-/* ---------- report ---------- */
+/* ---------- report ----------
+   Type scale (px), ratio 1.25 from a 13 px body: 11.5 small, 13 body, 16 h3, 20 h2, 26 h1. */
 .is-report{background:var(--page)}
-.report{max-width:880px;margin:32px auto;background:var(--surface);border-radius:14px;padding:44px 56px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:18px;font-size:15.5px;line-height:2}
-.report h1{font-size:30px;font-weight:900;line-height:1.5;color:var(--ink);margin:0}
-.report .meta{font-size:13px;color:var(--ink-3);margin:0}
-.report h2{font-size:21px;font-weight:900;line-height:1.6;color:var(--ink);margin:14px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
-.report section{display:flex;flex-direction:column;gap:14px}
-.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
-.sum dt{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.7);padding-top:3px}.sum dd{margin:0;color:#fff}
-.sum dd.big{font-size:18px;font-weight:700}
-.so{border-inline-start:3px solid var(--accent);padding:4px 14px;font-weight:500;color:var(--ink)}
-.report .tbl{font-size:14px}
+.report{max-width:820px;margin:32px auto;background:var(--surface);border-radius:14px;padding:44px 56px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:16px;font-size:13px;line-height:2}
+.report h1{font-size:26px;font-weight:900;line-height:1.6;color:var(--ink);margin:0}
+.report h2{font-size:20px;font-weight:800;line-height:1.7;color:var(--ink);margin:18px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.report h2 .no{display:inline-block;min-width:1.9em;text-align:center;background:var(--fill-2);color:var(--accent);border-radius:7px;font-size:.78em;line-height:1.9;padding:0 7px;margin-inline-end:10px;vertical-align:.12em}
+.report h3{font-size:16px;font-weight:700;line-height:1.7;color:var(--ink);margin:6px 0 0}
+.report section{display:flex;flex-direction:column;gap:12px}
+.report .lbl,.report .blk-t{font-size:11.5px}
+.report .tbl{font-size:12.5px}.report .tbl thead th{font-size:11.5px;background:var(--fill-2);color:var(--ink-2)}
+.report .tbl tbody th{font-weight:500}.report .tbl tbody tr:last-child>*{border-bottom-color:var(--ink-4)}
+.report .tbl.tight td{white-space:nowrap}
+.report .callout{font-size:12.5px}
+.report .reading{font-size:12.5px;border:0;margin-top:10px;padding:8px 14px;background:var(--fill);border-radius:8px}
+.report .capn{font-size:11.5px;margin-top:6px}
+.report .nl li{margin:3px 0}
+.report .chart{max-height:260px}
+.rcover{background:var(--fill);border-radius:12px;padding:26px 28px;border-inline-start:5px solid var(--accent)}
+.rcover .kick{font-size:11.5px;font-weight:700;color:var(--accent);margin:0 0 4px}
+.rsub{font-size:16px;color:var(--ink-2);margin:6px 0 14px;line-height:1.8}
+.rmeta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:12.5px}
+.rmeta dt{color:var(--ink-3)}.rmeta dd{margin:0;color:var(--ink);font-weight:500}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.sum dt{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72);padding-top:2px;white-space:nowrap}.sum dd{margin:0;color:#fff}
+.sum dd.big{font-size:16px;font-weight:700;line-height:1.9}
+.so{border-inline-start:3px solid var(--accent);background:var(--fill);border-radius:0 8px 8px 0;padding:8px 14px;font-weight:500;color:var(--ink);margin:0}
+.toc{background:var(--fill);border-radius:12px;padding:14px 20px;font-size:12.5px}
+.toc ol{margin:0;padding:0;list-style:none}.toc li{display:flex;gap:8px;padding:2px 0}.toc .no{color:var(--accent);font-weight:700;min-width:1.6em}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
 
-@page{margin:14mm}
+@page{size:A4;margin:16mm 15mm}
 @media print{
  html,body{background:#fff}
  .pbtn,.pnav{display:none!important}
  .report{box-shadow:none;margin:0;padding:0;max-width:none}
- .report section{break-inside:avoid}
+ html,.is-report{background:#fff}
+ .report{border-radius:0}
+ /* Block flow in print: a flex column does not split its children across pages cleanly. */
+ .report,.report section{display:block}
+ .report>*+*,.report section>*+*{margin-top:12px}
+ .report section>h2{margin-top:0}.report>section+section,.report>*+section{margin-top:20px}
+ .report .chart{max-height:230px}
+ .so{break-before:avoid}
+ .report h2{break-after:avoid;break-inside:avoid}
+ .report p{orphans:3;widows:3}
+ .report .blk,.report .tbl tr,.report .callout,.report .so,.report .ink,.report .toc,.report .reading,.report .chart{break-inside:avoid}
+ .report .blk-t,.report section>p:has(+.blk),.report p:has(+.nl),.report .capn{break-after:avoid}
+ .report .capn{break-before:avoid}
+ .rcover{break-after:page;min-height:250mm;display:flex;flex-direction:column;justify-content:center;border-radius:0;padding:0 14mm}
+ .rcover h1{font-size:32px}.rsub{font-size:18px;margin-bottom:28mm}.rmeta{font-size:13px;gap:4px 14px}
  .is-deck .deck{padding:0;gap:0;display:block}
  .frame{width:1280px;height:720px;aspect-ratio:auto;break-after:page;break-inside:avoid;display:block!important}
  .slide{--z:1!important;transform:none;border-radius:0;box-shadow:none}
@@ -280,6 +316,3 @@ body.present .slide{border-radius:0;box-shadow:none}
 .tk-t span{color:var(--ink);line-height:1.6}
 .slide .gantt{max-height:none}
 .capn{font-size:13px;color:var(--ink-3);margin:8px 0 0;text-align:center}.capn b{color:var(--ink)}
-.rcover{border-bottom:3px solid var(--ink);padding-bottom:14px}.rsub{font-size:18px;color:var(--ink-3);margin:4px 0 6px}
-.toc{background:var(--fill);border-radius:12px;padding:12px 20px;font-size:14px}
-.toc ol{margin:0;padding-inline-start:20px}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}

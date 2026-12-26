@@ -104,7 +104,8 @@ For a report, analysis, performance review, analytical article or deck, read `co
 1. Before writing, write three sentences: the **answer**, the **reason**, the **consequence**. If you cannot, you do not have a report yet.
 2. Every claim has three links: **evidence** (a number with a baseline) ← **reading** (what it means; which explanation it rules out) ← **consequence** (so what do we do).
 3. A heading is the finding itself, not the name of a topic. Every section ends with a «پس» sentence.
-4. The conclusion is not a repeat: final answer, strongest reason, what we do not know, next step with owner and date.
+4. A heading is read without context: no word that reads two ways (adjective or noun, as in «محبوب»), and the heading and its text call a thing by the same name. The same holds for chart labels, column titles and button text.
+5. The conclusion is not a repeat: final answer, strongest reason, what we do not know, next step with owner and date.
 
 ## Step 3.3: An interpretive report has seven fixed parts
 
@@ -151,6 +152,7 @@ If you cannot run code, do the same check by hand with the checklist below.
 - [ ] ZWNJ and Persian punctuation are right; no space before a mark, one after it.
 - [ ] Sentence length varies; no paragraph has three sentences in a row with the same structure.
 - [ ] Ezafe after silent «ه» is marked: «نسخهٔ جدید»، «درآمد تکرارشوندهٔ ماهانه».
+- [ ] Every heading, read on its own, has one meaning and uses the same name for its subject as the text under it.
 - [ ] Interpretive text: the summary alone is enough to decide; headings are sentences; every section has «پس»; every number has a comparison and a judgement.
 - [ ] Interpretive report: cover, introduction, table of contents, concrete headings, numbered captions that the text refers to, explained bullet lists, closing summary of a few paragraphs.
 - [ ] Nothing invented; numbers recomputed; sample code matches the text; length as requested.

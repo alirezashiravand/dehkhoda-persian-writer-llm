@@ -249,7 +249,8 @@ class Doc:
             self.add(para(run("%s %s: " % (b["_kind"], R.fa(b["_no"])), bold=True, size=20) + runs(b.get("caption", ""), size=20), style="Caption", jc="center"))
         if b.get("finding"):
             self.add(labelled("یافته:", b["finding"]))
-            self.add(labelled("پیام:", b.get("message", "")))
+        if b.get("message"):
+            self.add(labelled("پیام:", b["message"]))
 
 
 def build(spec, theme=None):
@@ -265,7 +266,7 @@ def build(spec, theme=None):
         if spec.get(key):
             d.add(para(run(label + ": ", color="666666") + runs(spec[key], bold=True), jc="center"))
     # ج: table of contents (a real Word field with cached entries)
-    heads = ["خلاصهٔ مدیریتی", "مقدمه"] + [plain(s.get("title", "")) for s in sections] + ["جمع‌بندی", "قدم‌های بعدی"]
+    heads = ["خلاصهٔ مدیریتی", "مقدمه"] + ["%s. %s" % (R.fa(n), plain(s.get("title", ""))) for n, s in enumerate(sections, 1)] + ["جمع‌بندی", "قدم‌های بعدی"]
     d.add(para(runs("فهرست مطالب"), style="TOCHeading", page_break=True))
     begin = ('<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r>'
              '<w:r><w:fldChar w:fldCharType="separate"/></w:r>')
@@ -290,8 +291,8 @@ def build(spec, theme=None):
             d.add(para(runs(item), style="ListParagraph", num=True))
     if intro.get("scope"):
         d.add(para(runs(intro["scope"]), jc="both"))
-    for s in sections:
-        d.add(para(runs(s.get("title", "")), style="Heading1"))
+    for n, s in enumerate(sections, 1):
+        d.add(para(run(R.fa(n) + ". ", bold=True) + runs(s.get("title", "")), style="Heading1"))
         for b in s.get("blocks", []):
             d.block(b)
         if s.get("takeaway"):

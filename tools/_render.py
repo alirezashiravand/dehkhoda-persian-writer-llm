@@ -466,7 +466,8 @@ def image(b):
 
 def reading(b):
     """«یافته / پیام» under a chart or table."""
-    return '<div class="reading"><p><b>یافته:</b> %s</p><p><b>پیام:</b> %s</p></div>' % (t(b.get("finding")), t(b.get("message")))
+    rows = [(k, b.get(f)) for f, k in (("finding", "یافته"), ("message", "پیام")) if b.get(f)]
+    return '<div class="reading">%s</div>' % "".join("<p><b>%s:</b> %s</p>" % (k, t(v)) for k, v in rows)
 
 
 COMPONENTS = {f.__name__: f for f in (
@@ -743,7 +744,7 @@ def render_block(b):
         inner = '<div class="blk-t">%s</div>%s' % (t(b["title"]), inner)
     if b.get("_no"):
         inner += '<p class="capn"><b>%s %s:</b> %s</p>' % (b["_kind"], fa(b["_no"]), t(b.get("caption", "")))
-    if b.get("finding") and b["type"] != "reading":
+    if (b.get("finding") or b.get("message")) and b["type"] != "reading":
         inner += reading(b)
     return '<div class="blk b-%s">%s</div>' % (b["type"], inner)
 
@@ -779,9 +780,10 @@ def _ends_with_verb(title):
 
 
 def is_claim(title):
-    """A title that states something: at least four words and a verb (or a question) at the end."""
+    """A title that states something: at least four words and a verb (or a question) closing one of its clauses."""
     title = (title or "").strip()
-    return len(title.split()) >= 4 and _ends_with_verb(title)
+    clauses = [c for c in re.split(r"[،؛:]", title) if c.strip()]
+    return len(title.split()) >= 4 and any(_ends_with_verb(c) for c in clauses)
 
 
 def validate_deck(spec):
@@ -804,6 +806,7 @@ def validate_deck(spec):
 
 TABLE_BLOCKS = {"table", "comparison", "options", "metric_list"}
 REF = re.compile(r"\{ref:([\w-]+)\}")
+HEADING_MAX = 70      # characters; a heading longer than this wraps to a second line at 20 px
 ABSTRACT = re.compile(r"^(مقدمه|نتیجه‌گیری|جمع‌بندی|بحث|تحلیل|بررسی|یافته‌ها|نتایج|روش|روش کار|کلیات|پیشینه|خلاصه)$")
 
 
@@ -813,9 +816,12 @@ def is_figure(b):
 
 
 def prepare_report(spec):
-    """Number figures and tables, and turn {ref:id} into «شکل ۲» / «جدول ۱» everywhere."""
+    """Number sections, figures and tables, and turn {ref:id} into «بخش ۳» / «شکل ۲» / «جدول ۱» everywhere."""
     counts, ids = {"شکل": 0, "جدول": 0}, {}
-    for s in spec.get("sections", []):
+    for n, s in enumerate(spec.get("sections", []), 1):
+        s["_no"] = n
+        if s.get("id"):
+            ids[s["id"]] = "بخش %s" % fa(n)
         for b in walk(s.get("blocks")):
             if is_figure(b):
                 kind = "جدول" if b["type"] in TABLE_BLOCKS else "شکل"
@@ -866,6 +872,8 @@ def validate_report(spec):
         # د: concrete headings
         if ABSTRACT.match(title) or not is_claim(title):
             w.append("بخش %d: تیتر «%s» انتزاعی است. تیتر باید یافتهٔ همان بخش را بگوید." % (i, title))
+        if len(title) > HEADING_MAX:
+            w.append("بخش %d: تیتر بلند است (%d نویسه؛ بیشینه %d). تیتر باید در یک سطر جا شود؛ جزئیات را به متن ببر." % (i, len(title), HEADING_MAX))
         if not s.get("takeaway"):
             w.append("بخش %d: جملهٔ «پس» ندارد (takeaway): این بخش برای تصمیم چه معنایی دارد؟" % i)
         for b in walk(s.get("blocks")):
@@ -876,8 +884,6 @@ def validate_report(spec):
                     w.append("بخش %d: %s زیرنویس ندارد (caption)." % (i, name))
                 if not b.get("id") or b["id"] not in used:
                     w.append("بخش %d: در متن به %s ارجاع داده نشده است (id بده و با {ref:id} ارجاع بده)." % (i, name))
-                if b.get("type") != "image" and not b.get("finding"):
-                    w.append("بخش %d: %s «یافته/پیام» ندارد (finding و message)." % (i, name))
             # و: bullets explained or summed up
             if b.get("type") == "bullets" and not (b.get("intro") or b.get("summary")):
                 w.append("بخش %d: فهرست بولت‌دار شرح یا جمع‌بندی ندارد (intro یا summary)." % i)

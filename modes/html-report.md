@@ -19,13 +19,16 @@ The shape is fixed, because the shape is what forces the report to reach a concl
 
 1. Read `core/reasoning.md` and write the three sentences: answer, reason, consequence.
 2. For each section complete the chain evidence ← reading ← consequence. Rule out the rival explanation.
-3. Components are the ones listed in `modes/deck.md`. Every chart and table needs `id`, `caption`, `finding` and `message`, and a `{ref:id}` reference in the text.
-4. Every `bullets` block needs `intro` or `summary`.
-5. Build and fix the warnings:
+3. Components are the ones listed in `modes/deck.md`. Every chart and table needs `id`, `caption` and a `{ref:id}` reference in the text. `finding` and `message` are optional; do not repeat what the text and the «پس» line already say.
+4. Keep each section title to one line (70 characters at most); the numbers go in the text.
+5. Every `bullets` block needs `intro` or `summary`.
+6. Build and fix the warnings:
    ```bash
    python3 tools/make_report.py report.json --check
    python3 tools/make_report.py report.json -o report.html
    ```
-6. Numbers and dates: `domains/reporting/rules.md`. Terms: the domain glossary or the profile.
+7. Numbers and dates: `domains/reporting/rules.md`. Terms: the domain glossary or the profile.
 
 `--strict` refuses to build while any rule is broken. The same spec builds a Word file with `tools/make_docx.py`. Example: `examples/report.json`.
+
+Print to PDF from the browser (A4): the cover takes the first page, and tables, figures and «پس» lines are not split across pages.
